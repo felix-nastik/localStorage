@@ -22,9 +22,8 @@ btnEl.addEventListener('click', () => {
     inputEl.value = "";
 
     save()
-    
+    render()
 
-    console.log(wishesList);
 });
 
 function save() {
@@ -32,3 +31,22 @@ function save() {
 }
 
 
+function render() {
+    listEl.innerHTML="";
+    wishesList.forEach(element => {
+        const li = document.createElement("li")
+        li.className = element.done ? "done" : ""
+
+
+        li.innerHTML=`
+        <span>${element.text}</span>
+        <button class="btn btn--done">Виконати</button>
+        <button class="btn btn--delete">Видалити</button>
+        `
+        listEl.appendChild(li)
+
+
+    });
+}
+
+render()
