@@ -1,0 +1,105 @@
+$bg: #f2f4f7;
+$primary: #4caf50;
+$primary-hover: #45a049;
+$done: #aaa;
+$blue: #2196f3;
+$blue-hover: #1976d2;
+$red: #e53935;
+$red-hover: #c62828;
+
+body {
+  font-family: Arial, sans-serif;
+  background: $bg;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+}
+
+.container {
+  max-width: 450px;
+  margin: auto;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .add-btn {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      background: $primary;
+      color: white;
+      cursor: pointer;
+
+      &:hover {
+        background: $primary-hover;
+      }
+    }
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+
+    li {
+      background: #fff;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 5px solid $primary;
+
+      &.done {
+        opacity: 0.6;
+        text-decoration: line-through;
+        border-left-color: $done;
+      }
+
+      .btns {
+        display: flex;
+        gap: 8px;
+
+        .btn {
+          padding: 5px 8px;
+          border-radius: 4px;
+          border: none;
+          cursor: pointer;
+          color: white;
+          font-size: 14px;
+
+          &--done {
+            background: $blue;
+
+            &:hover {
+              background: $blue-hover;
+            }
+          }
+
+          &--delete {
+            background: $red;
+
+            &:hover {
+              background: $red-hover;
+            }
+          }
+        }
+      }
+    }
+  }
+}
